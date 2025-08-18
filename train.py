@@ -18,3 +18,12 @@ def unique(ids):
 def finite(values):
     if not np.isfinite(values).all():
         raise ValueError("Nonfinite result")
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import roc_auc_score
+from sklearn.model_selection import LeaveOneGroupOut
+
+LABEL = "rule_violation"
+EXAMPLES = ["positive_example_1", "positive_example_2", "negative_example_1", "negative_example_2"]
+
+
