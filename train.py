@@ -27,3 +27,12 @@ LABEL = "rule_violation"
 EXAMPLES = ["positive_example_1", "positive_example_2", "negative_example_1", "negative_example_2"]
 
 
+def load_comments():
+    train, test, sample = map(read, ["train", "test", "sample_submission"])
+    unique(train.row_id)
+    unique(test.row_id)
+    if not test.row_id.equals(sample.row_id):
+        raise ValueError("Unexpected test order")
+    return train, test, sample
+
+
