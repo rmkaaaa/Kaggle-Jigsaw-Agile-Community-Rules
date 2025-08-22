@@ -36,3 +36,7 @@ def load_comments():
     return train, test, sample
 
 
+def word_features():
+    return TfidfVectorizer(ngram_range=(1, 2), sublinear_tf=True)
+
+
