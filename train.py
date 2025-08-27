@@ -40,3 +40,7 @@ def word_features():
     return TfidfVectorizer(ngram_range=(1, 2), sublinear_tf=True)
 
 
+def character_features():
+    return TfidfVectorizer(analyzer="char_wb", ngram_range=(3, 5), min_df=2)
+
+
