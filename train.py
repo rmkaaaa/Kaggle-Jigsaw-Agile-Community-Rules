@@ -44,3 +44,10 @@ def character_features():
     return TfidfVectorizer(analyzer="char_wb", ngram_range=(3, 5), min_df=2)
 
 
+def fit_text_classifier(vectorizer, train, valid):
+    x = vectorizer.fit_transform(train.body)
+    model = LogisticRegression(C=3, max_iter=400)
+    model.fit(x, train[LABEL])
+    return model.predict_proba(vectorizer.transform(valid.body))[:, 1]
+
+
