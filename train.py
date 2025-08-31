@@ -51,3 +51,9 @@ def fit_text_classifier(vectorizer, train, valid):
     return model.predict_proba(vectorizer.transform(valid.body))[:, 1]
 
 
+def example_similarity(vectorizer, frame, column):
+    a = vectorizer.transform(frame.body)
+    b = vectorizer.transform(frame[column])
+    return np.asarray(a.multiply(b).sum(axis=1)).ravel()
+
+
