@@ -57,3 +57,8 @@ def example_similarity(vectorizer, frame, column):
     return np.asarray(a.multiply(b).sum(axis=1)).ravel()
 
 
+def rule_margin(vectorizer, frame):
+    a, b, c, d = [example_similarity(vectorizer, frame, col) for col in EXAMPLES]
+    return np.maximum(a, b) - np.maximum(c, d)
+
+
