@@ -62,3 +62,10 @@ def rule_margin(vectorizer, frame):
     return np.maximum(a, b) - np.maximum(c, d)
 
 
+def calibrate_margin(train, valid):
+    vectorizer = word_features().fit(train.body)
+    x = rule_margin(vectorizer, train)
+    model = LogisticRegression(C=100).fit(x[:, None], train[LABEL])
+    return model.predict_proba(rule_margin(vectorizer, valid)[:, None])[:, 1]
+
+
