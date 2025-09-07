@@ -69,3 +69,11 @@ def calibrate_margin(train, valid):
     return model.predict_proba(rule_margin(vectorizer, valid)[:, None])[:, 1]
 
 
+def compare_models(train, valid):
+    words = fit_text_classifier(word_features(), train, valid)
+    chars = fit_text_classifier(character_features(), train, valid)
+    margin = calibrate_margin(train, valid)
+    return dict(words=words, chars=chars, margin=margin,
+                blend=0.25 * (words + chars) + 0.5 * margin)
+
+
