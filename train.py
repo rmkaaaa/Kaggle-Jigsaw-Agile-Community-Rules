@@ -77,3 +77,12 @@ def compare_models(train, valid):
                 blend=0.25 * (words + chars) + 0.5 * margin)
 
 
+def hold_out_each_rule(train):
+    rows = []
+    for a, b in LeaveOneGroupOut().split(train, groups=train.rule):
+        valid = train.iloc[b]
+        preds = compare_models(train.iloc[a], valid)
+        rows.append({k: roc_auc_score(valid[LABEL], v) for k, v in preds.items()})
+    return pd.DataFrame(rows).T
+
+
