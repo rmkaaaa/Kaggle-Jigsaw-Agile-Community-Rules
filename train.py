@@ -86,3 +86,10 @@ def hold_out_each_rule(train):
     return pd.DataFrame(rows).T
 
 
+def summarize_folds(folds):
+    folds.columns = ["rule_" + str(i) for i in range(len(folds.columns))]
+    folds["mean_auc"] = folds.mean(axis=1)
+    finite(folds.values)
+    return folds
+
+
