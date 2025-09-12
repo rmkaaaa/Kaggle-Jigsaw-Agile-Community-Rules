@@ -93,3 +93,9 @@ def summarize_folds(folds):
     return folds
 
 
+def export_predictions(sample, p):
+    finite(p)
+    sample[LABEL] = p
+    sample.to_csv("submission.csv", index=False)
+
+
