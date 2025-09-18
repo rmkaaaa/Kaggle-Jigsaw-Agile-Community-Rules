@@ -105,3 +105,7 @@ def main():
     scores.to_csv("scores.csv")
     best = scores.mean_auc.idxmax()
     export_predictions(sample, compare_models(train, test)[best])
+
+
+if __name__ == "__main__":
+    main()
