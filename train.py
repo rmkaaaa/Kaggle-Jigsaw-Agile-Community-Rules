@@ -99,3 +99,9 @@ def export_predictions(sample, p):
     sample.to_csv("submission.csv", index=False)
 
 
+def main():
+    train, test, sample = load_comments()
+    scores = summarize_folds(hold_out_each_rule(train))
+    scores.to_csv("scores.csv")
+    best = scores.mean_auc.idxmax()
+    export_predictions(sample, compare_models(train, test)[best])
