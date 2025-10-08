@@ -46,3 +46,6 @@ class Checks(unittest.TestCase):
 
     def test_four_benchmarks(self):
         self.assertTrue(len(s)==4)
+
+    def test_two_rules(self):
+        self.assertTrue(x.rule.nunique()==2)
