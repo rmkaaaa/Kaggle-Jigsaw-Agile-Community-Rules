@@ -52,3 +52,6 @@ class Checks(unittest.TestCase):
 
     def test_probabilities(self):
         self.assertTrue(out[t.LABEL].between(0,1).all())
+
+    def test_macro_average(self):
+        self.assertTrue(np.allclose(s.iloc[:,:2].mean(axis=1), s.mean_auc))
