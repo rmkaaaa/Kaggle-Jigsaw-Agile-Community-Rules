@@ -49,3 +49,6 @@ class Checks(unittest.TestCase):
 
     def test_two_rules(self):
         self.assertTrue(x.rule.nunique()==2)
+
+    def test_probabilities(self):
+        self.assertTrue(out[t.LABEL].between(0,1).all())
