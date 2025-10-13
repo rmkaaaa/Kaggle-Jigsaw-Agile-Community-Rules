@@ -55,3 +55,6 @@ class Checks(unittest.TestCase):
 
     def test_macro_average(self):
         self.assertTrue(np.allclose(s.iloc[:,:2].mean(axis=1), s.mean_auc))
+
+    def test_training_labels(self):
+        self.assertTrue(set(x[t.LABEL])=={0,1})
