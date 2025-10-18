@@ -4,4 +4,6 @@
 
 Train on one rule and score on the other, then reverse. The columns in scores.csv follow alphabetical rule order. Only two rules are labeled, so estimates of transfer to new rules are uncertain.
 
+The margin measures how much closer each comment is to its nearest violation example than its nearest allowed example. The vocabulary is learned on training comments only.
+
 Git author and committer dates were reconstructed retrospectively to reflect a 2025 study schedule.
