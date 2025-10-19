@@ -6,4 +6,6 @@ Train on one rule and score on the other, then reverse. The columns in scores.cs
 
 The margin measures how much closer each comment is to its nearest violation example than its nearest allowed example. The vocabulary is learned on training comments only.
 
+The blend gives half the weight to the example margin and a quarter each to word and character classifiers. Selection uses mean per-rule ROC AUC.
+
 Git author and committer dates were reconstructed retrospectively to reflect a 2025 study schedule.
