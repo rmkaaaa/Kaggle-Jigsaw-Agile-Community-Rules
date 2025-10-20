@@ -8,4 +8,6 @@ The margin measures how much closer each comment is to its nearest violation exa
 
 The blend gives half the weight to the example margin and a quarter each to word and character classifiers. Selection uses mean per-rule ROC AUC.
 
+The supplied test has ten example rows. Predictions verify the output format only.
+
 Git author and committer dates were reconstructed retrospectively to reflect a 2025 study schedule.
