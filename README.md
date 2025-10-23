@@ -12,4 +12,17 @@ The supplied test has ten example rows. Predictions verify the output format onl
 
 The blend scored 0.6132 macro AUC. The gap between rules is larger than the gain over character features.
 
+## Reproduce
+
+Place the inputs listed in inputs.sha256 under `data/`. From the repository root, use Python 3.12 in a fresh virtual environment.
+
+```sh
+python -m pip install -r requirements.txt
+shasum -a 256 -c inputs.sha256
+OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 python train.py
+python -m unittest
+```
+
+The local submission.csv stays outside Git. No leaderboard submission is included.
+
 Git author and committer dates were reconstructed retrospectively to reflect a 2025 study schedule.
