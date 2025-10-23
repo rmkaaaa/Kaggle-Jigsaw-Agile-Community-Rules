@@ -58,3 +58,9 @@ class Checks(unittest.TestCase):
 
     def test_training_labels(self):
         self.assertTrue(set(x[t.LABEL])=={0,1})
+
+    def test_no_query_in_support(self):
+        import refine as r
+        q = x.iloc[:100]
+        pool = r.support(x.iloc[100:], q)
+        self.assertFalse(pool.key.isin(r.normalize(q.body)).any())

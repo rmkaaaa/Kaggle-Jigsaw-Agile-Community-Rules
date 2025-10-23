@@ -10,7 +10,7 @@ The blend gives half the weight to the example margin and a quarter each to word
 
 The supplied test has ten example rows. Predictions verify the output format only.
 
-The blend scored 0.6132 macro AUC. The gap between rules is larger than the gain over character features.
+Rule-specific cues raised mean AUC from 0.6132 to **0.6792** on the same two held-out rules. The tuned cues target these rules only. A separate five-fold experiment using pooled examples within each rule reached **0.8148**. Its validation protocol differs.
 
 ## Reproduce
 
@@ -20,6 +20,8 @@ Place the inputs listed in inputs.sha256 under `data/`. From the repository root
 python -m pip install -r requirements.txt
 shasum -a 256 -c inputs.sha256
 OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 python train.py
+python transfer.py
+OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 python refine.py
 python -m unittest
 ```
 
